@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apperception LLC - ERP Solutions & Services | Oracle, NetSuite, SAP, Odoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7346de',
+                        primaryDark: '#5c38b3',
+                        primaryLight: '#9068e8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #7346de 0%, #9068e8 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #7346de 0%, #9068e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a0b2e 0%, #7346de 50%, #9068e8 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(115, 70, 222, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #7346de;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 0;
+        }
+
+        /* Dropdown menu styles */
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #7346de 0%, #9068e8 100%);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .tech-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .tech-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/94e08966-2230-4e98-a695-6db8faa4a362" alt="Apperception LLC" class="h-10 md:h-12">
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-purple-50 transition">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-purple-50 transition">About us</a>
+                    
+                    <!-- Services Dropdown -->
+                    <div class="relative group">
+                        <button class="nav-link text-gray-700 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-purple-50 transition flex items-center">
+                            Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-64 bg-white shadow-xl rounded-lg mt-2 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">ERP Strategy & Advisory</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">ERP Implementation</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Integration & Modernization</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Cloud ERP Services</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Analytics & BI</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Support & Training</a>
+                        </div>
+                    </div>
+
+                    <!-- ERP Platforms Dropdown -->
+                    <div class="relative group">
+                        <button class="nav-link text-gray-700 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-purple-50 transition flex items-center">
+                            ERP Platforms <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-56 bg-white shadow-xl rounded-lg mt-2 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <a href="#platforms" onclick="openPlatformModal('oracle')" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Oracle ERP Cloud</a>
+                            <a href="#platforms" onclick="openPlatformModal('netsuite')" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Oracle NetSuite</a>
+                            <a href="#platforms" onclick="openPlatformModal('peoplesoft')" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">PeopleSoft</a>
+                            <a href="#platforms" onclick="openPlatformModal('odoo')" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Odoo</a>
+                        </div>
+                    </div>
+
+                    <!-- Platforms Dropdown (Alternative name) -->
+                    <div class="relative group">
+                        <button class="nav-link text-gray-700 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-purple-50 transition flex items-center">
+                            Platforms <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-56 bg-white shadow-xl rounded-lg mt-2 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <a href="#platforms" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">All Platforms</a>
+                            <a href="#industries" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Manufacturing</a>
+                            <a href="#industries" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Retail & Trading</a>
+                            <a href="#industries" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Finance & Banking</a>
+                            <a href="#industries" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">Healthcare</a>
+                            <a href="#industries" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-primary transition">More Industries</a>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-purple-50 transition">Contact</a>
+                    
+                    <button onclick="scrollToContact()" class="gradient-bg text-white px-6 py-2 rounded-lg hover:opacity-90 transition ml-4">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-64 h-full bg-white shadow-2xl lg:hidden z-50">
+            <div class="p-6">
+                <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div class="mt-12 flex flex-col space-y-6">
+                    <a href="#home" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-primary font-medium">Home</a>
+                    <a href="#about" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-primary font-medium">About</a>
+                    <a href="#services" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-primary font-medium">Services</a>
+                    <a href="#platforms" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-primary font-medium">ERP Platforms</a>
+                    <a href="#industries" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-primary font-medium">Industries</a>
+                    <a href="#contact" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-primary font-medium">Contact</a>
+                    <button onclick="scrollToContact(); toggleMobileMenu();" class="gradient-bg text-white px-6 py-2 rounded-lg hover:opacity-90 transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-32 pb-20 px-4 min-h-screen flex items-center">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Transform Your Business with <span class="text-yellow-300">Cloud ERP Solutions</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 text-gray-200">
+                        Expert ERP strategy, implementation, and modernization services for Oracle, NetSuite, SAP, and Odoo platforms across UAE and beyond.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToContact()" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                            Get Free Assessment
+                        </button>
+                        <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition">
+                            Our Services
+                        </button>
+                    </div>
+                    <div class="mt-12 flex flex-wrap gap-6 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-yellow-300"></i>
+                            <span>VAT-Compliant Solutions</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-yellow-300"></i>
+                            <span>Multi-Currency Support</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-yellow-300"></i>
+                            <span>AI-Powered Analytics</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block float-animation">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-white border-opacity-20">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-6 bg-white bg-opacity-10 rounded-xl">
+                                <div class="text-4xl font-bold text-white mb-2">500+</div>
+                                <div class="text-gray-200">Projects Delivered</div>
+                            </div>
+                            <div class="text-center p-6 bg-white bg-opacity-10 rounded-xl">
+                                <div class="text-4xl font-bold text-white mb-2">98%</div>
+                                <div class="text-gray-200">Client Satisfaction</div>
+                            </div>
+                            <div class="text-center p-6 bg-white bg-opacity-10 rounded-xl">
+                                <div class="text-4xl font-bold text-white mb-2">15+</div>
+                                <div class="text-gray-200">Years Experience</div>
+                            </div>
+                            <div class="text-center p-6 bg-white bg-opacity-10 rounded-xl">
+                                <div class="text-4xl font-bold text-white mb-2">50+</div>
+                                <div class="text-gray-200">Expert Team</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Partners -->
+    <section class="py-12 bg-white border-b">
+        <div class="container mx-auto px-4">
+            <h3 class="text-center text-gray-600 mb-8 font-semibold">Trusted Technology Partners</h3>
+            <div class="flex flex-wrap justify-center items-center gap-12">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle" class="h-8 tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/320px-Amazon_Web_Services_Logo.svg.png" alt="NetSuite" class="h-8 tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/SAP_2011_logo.svg" alt="SAP" class="h-8 tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Odoo_Official_Logo.png" alt="Odoo" class="h-8 tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python" class="h-8 tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML5" class="h-8 tech-logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-gradient-to-br from-gray-50 to-purple-50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">About Apperception LLC</h2>
+                <p class="text-gray-600 mt-4 text-lg max-w-3xl mx-auto">
+                    Leading ERP consulting firm delivering transformational cloud solutions with a focus on ROI and cost optimization
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Our Vision &amp; Mission</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        At Apperception LLC, we envision a world where businesses harness the full potential of cloud ERP systems to drive innovation, efficiency, and sustainable growth. Our mission is to empower organizations across the UAE and globally with cutting-edge ERP solutions that are tailored to their unique needs.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        With over 15 years of expertise in Oracle ERP Cloud, NetSuite, PeopleSoft, SAP, and Odoo implementations, we specialize in delivering end-to-end ERP services—from strategic advisory and risk mitigation to seamless implementation, integration, and ongoing support.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-award text-primary text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Certified Experts</h4>
+                                <p class="text-sm text-gray-600">Oracle, SAP, NetSuite certified professionals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-handshake text-primary text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Client-Centric</h4>
+                                <p class="text-sm text-gray-600">Tailored solutions for every business</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-chart-line text-primary text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">ROI Focused</h4>
+                                <p class="text-sm text-gray-600">Proven cost optimization strategies</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-globe text-primary text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Global Reach</h4>
+                                <p class="text-sm text-gray-600">Serving UAE, KSA, and GCC markets</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-2xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Why Choose Us?</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Strategic Advisory</h4>
+                                <p class="text-gray-600 text-sm">Comprehensive IT &amp; ERP landscape assessment with risk identification and vendor evaluation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Custom Development</h4>
+                                <p class="text-gray-600 text-sm">Bespoke ERP modules tailored to your industry-specific requirements and workflows</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Seamless Migration</h4>
+                                <p class="text-gray-600 text-sm">Legacy to cloud ERP migration with zero downtime and complete data integrity</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">24/7 Support</h4>
+                                <p class="text-gray-600 text-sm">Round-the-clock post-deployment support and optimization services</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">Our Services</h2>
+                <p class="text-gray-600 mt-4 text-lg max-w-3xl mx-auto">
+                    Comprehensive ERP solutions designed to drive digital transformation and business excellence
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-gradient-to-br from-purple-50 to-white rounded-xl shadow-lg p-8 card-hover border border-purple-100">
+                    <div class="gradient-bg text-white w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-compass text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">ERP Strategy &amp; Advisory</h3>
+                    <p class="text-gray-600 mb-6">Strategic planning and consulting to align ERP systems with your business goals</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>IT &amp; ERP Landscape Assessment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Risk Identification &amp; Mitigation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Vendor &amp; Technology Evaluation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Cost Optimization Strategies</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl shadow-lg p-8 card-hover border border-blue-100">
+                    <div class="gradient-bg text-white w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">ERP Implementation</h3>
+                    <p class="text-gray-600 mb-6">End-to-end implementation services for leading ERP platforms</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Oracle ERP Implementation &amp; Support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>NetSuite Deployment Services</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Custom ERP Module Development</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Agile Implementation Methodology</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-gradient-to-br from-green-50 to-white rounded-xl shadow-lg p-8 card-hover border border-green-100">
+                    <div class="gradient-bg text-white w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-plug text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Integration &amp; Modernization</h3>
+                    <p class="text-gray-600 mb-6">Seamless integration and transformation of legacy systems</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>ERP-to-ERP Integration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Legacy to Oracle ERP Migration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>IT Transformation Services</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>API Development &amp; Integration</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-gradient-to-br from-yellow-50 to-white rounded-xl shadow-lg p-8 card-hover border border-yellow-100">
+                    <div class="gradient-bg text-white w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-cloud text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Cloud ERP Services</h3>
+                    <p class="text-gray-600 mb-6">Comprehensive cloud migration and management solutions</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Cloud Readiness Assessment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Migration to Oracle Cloud</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Multi-Cloud Architecture</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Cloud Security &amp; Compliance</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-gradient-to-br from-red-50 to-white rounded-xl shadow-lg p-8 card-hover border border-red-100">
+                    <div class="gradient-bg text-white w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-bar text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Analytics &amp; BI</h3>
+                    <p class="text-gray-600 mb-6">AI-powered dashboards and real-time business intelligence</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>AI-Driven ERP Dashboards</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Real-Time Analytics Solutions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Custom Reporting &amp; KPI Tracking</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Predictive Analytics Implementation</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white rounded-xl shadow-lg p-8 card-hover border border-indigo-100">
+                    <div class="gradient-bg text-white w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-life-ring text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Support &amp; Training</h3>
+                    <p class="text-gray-600 mb-6">Ongoing support and comprehensive training programs</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>24/7 Technical Support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>Post-Deployment Optimization</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>User Training &amp; Workshops</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary mt-1 mr-3"></i>
+                            <span>System Health Monitoring</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ERP Platforms Section -->
+    <section id="platforms" class="py-20 px-4 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">ERP Platforms We Master</h2>
+                <p class="text-gray-600 mt-4 text-lg max-w-3xl mx-auto">
+                    Expert implementation and support for industry-leading ERP platforms
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Oracle ERP Cloud -->
+                <div class="bg-white rounded-xl shadow-xl p-8 card-hover text-center">
+                    <div class="mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle" class="h-16 mx-auto">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Oracle ERP Cloud</h3>
+                    <p class="text-gray-600 mb-6 text-sm">Complete cloud suite for finance, supply chain, and enterprise performance management</p>
+                    <button onclick="openPlatformModal('oracle')" class="text-primary font-semibold hover:underline">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- NetSuite -->
+                <div class="bg-white rounded-xl shadow-xl p-8 card-hover text-center">
+                    <div class="mb-6 flex items-center justify-center">
+                        <div class="text-4xl font-bold text-red-600">NetSuite</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Oracle NetSuite</h3>
+                    <p class="text-gray-600 mb-6 text-sm">Unified business management suite for growing companies and enterprises</p>
+                    <button onclick="openPlatformModal('netsuite')" class="text-primary font-semibold hover:underline">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- PeopleSoft -->
+                <div class="bg-white rounded-xl shadow-xl p-8 card-hover text-center">
+                    <div class="mb-6">
+                        <div class="text-4xl font-bold gradient-text">PeopleSoft</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">PeopleSoft</h3>
+                    <p class="text-gray-600 mb-6 text-sm">Comprehensive HCM and financial management solutions for large enterprises</p>
+                    <button onclick="openPlatformModal('peoplesoft')" class="text-primary font-semibold hover:underline">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Odoo -->
+                <div class="bg-white rounded-xl shadow-xl p-8 card-hover text-center">
+                    <div class="mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Odoo_Official_Logo.png" alt="Odoo" class="h-16 mx-auto">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Odoo</h3>
+                    <p class="text-gray-600 mb-6 text-sm">Open-source ERP platform with modular applications for SMEs and startups</p>
+                    <button onclick="openPlatformModal('odoo')" class="text-primary font-semibold hover:underline">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Platform Comparison -->
+            <div class="mt-16 bg-white rounded-xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Platform Comparison</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="gradient-bg text-white">
+                                <th class="p-4 text-left">Feature</th>
+                                <th class="p-4 text-center">Oracle ERP</th>
+                                <th class="p-4 text-center">NetSuite</th>
+                                <th class="p-4 text-center">SAP</th>
+                                <th class="p-4 text-center">Odoo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-600">
+                            <tr class="border-b">
+                                <td class="p-4 font-semibold">Cloud-Native</td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                            </tr>
+                            <tr class="border-b bg-gray-50">
+                                <td class="p-4 font-semibold">Best For</td>
+                                <td class="p-4 text-center text-sm">Large Enterprise</td>
+                                <td class="p-4 text-center text-sm">Mid-Market</td>
+                                <td class="p-4 text-center text-sm">Enterprise</td>
+                                <td class="p-4 text-center text-sm">SME/Startups</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-semibold">Customization</td>
+                                <td class="p-4 text-center">High</td>
+                                <td class="p-4 text-center">Medium</td>
+                                <td class="p-4 text-center">High</td>
+                                <td class="p-4 text-center">Very High</td>
+                            </tr>
+                            <tr class="border-b bg-gray-50">
+                                <td class="p-4 font-semibold">VAT Compliance</td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Multi-Currency</td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                                <td class="p-4 text-center"><i class="fas fa-check-circle text-green-500"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section id="industries" class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">Industries We Serve</h2>
+                <p class="text-gray-600 mt-4 text-lg max-w-3xl mx-auto">
+                    Specialized ERP solutions tailored to industry-specific requirements
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Manufacturing -->
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl shadow-lg p-8 border border-blue-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Manufacturing</h3>
+                    <p class="text-gray-600 mb-4">Production planning, inventory management, and supply chain optimization</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> MRP &amp; Shop Floor Control</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Quality Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Asset Tracking</li>
+                    </ul>
+                </div>
+
+                <!-- Retail & Trading -->
+                <div class="bg-gradient-to-br from-green-50 to-white rounded-xl shadow-lg p-8 border border-green-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Retail &amp; Trading</h3>
+                    <p class="text-gray-600 mb-4">POS integration, inventory, and multi-channel retail management</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> POS &amp; E-commerce Integration</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Barcode &amp; RFID Systems</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Customer Loyalty Programs</li>
+                    </ul>
+                </div>
+
+                <!-- Finance & Banking -->
+                <div class="bg-gradient-to-br from-yellow-50 to-white rounded-xl shadow-lg p-8 border border-yellow-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Finance &amp; Banking</h3>
+                    <p class="text-gray-600 mb-4">Core banking systems, risk management, and regulatory compliance</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Financial Reporting</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Risk Assessment Tools</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Compliance Management</li>
+                    </ul>
+                </div>
+
+                <!-- Healthcare -->
+                <div class="bg-gradient-to-br from-red-50 to-white rounded-xl shadow-lg p-8 border border-red-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Healthcare</h3>
+                    <p class="text-gray-600 mb-4">Patient management, billing, and healthcare information systems</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> EMR/EHR Integration</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Appointment Scheduling</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Medical Inventory</li>
+                    </ul>
+                </div>
+
+                <!-- Logistics & Supply Chain -->
+                <div class="bg-gradient-to-br from-purple-50 to-white rounded-xl shadow-lg p-8 border border-purple-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Logistics &amp; Supply Chain</h3>
+                    <p class="text-gray-600 mb-4">Warehouse management, transportation, and real-time tracking</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Fleet Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Route Optimization</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Real-time Shipment Tracking</li>
+                    </ul>
+                </div>
+
+                <!-- Hospitality -->
+                <div class="bg-gradient-to-br from-pink-50 to-white rounded-xl shadow-lg p-8 border border-pink-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Hospitality</h3>
+                    <p class="text-gray-600 mb-4">Property management, bookings, and guest experience optimization</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> PMS Integration</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Channel Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Multi-Property Support</li>
+                    </ul>
+                </div>
+
+                <!-- Construction -->
+                <div class="bg-gradient-to-br from-orange-50 to-white rounded-xl shadow-lg p-8 border border-orange-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Construction</h3>
+                    <p class="text-gray-600 mb-4">Project tracking, BOQ management, and site reporting</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Project Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> BOQ &amp; Estimation</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Site Progress Tracking</li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white rounded-xl shadow-lg p-8 border border-indigo-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Education</h3>
+                    <p class="text-gray-600 mb-4">Student information systems and campus management</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Student Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> LMS Integration</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Fee Management</li>
+                    </ul>
+                </div>
+
+                <!-- Telecom -->
+                <div class="bg-gradient-to-br from-teal-50 to-white rounded-xl shadow-lg p-8 border border-teal-100 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Telecom</h3>
+                    <p class="text-gray-600 mb-4">Billing systems, network management, and customer care</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Billing &amp; Revenue Management</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Network Operations</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> Customer Portal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-4 bg-gradient-to-br from-purple-50 to-blue-50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">Client Success Stories</h2>
+                <p class="text-gray-600 mt-4 text-lg max-w-3xl mx-auto">
+                    Hear from businesses we've helped transform with our ERP solutions
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "Apperception LLC transformed our legacy systems into a modern cloud ERP solution. The migration was seamless with zero downtime. Highly recommended!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            AS
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Ahmed Salim</h4>
+                            <p class="text-sm text-gray-600">CFO, Dubai Retail Group</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "Their Oracle implementation expertise is outstanding. VAT compliance was handled perfectly, and the training provided was comprehensive."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            MK
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Maria Khalid</h4>
+                            <p class="text-sm text-gray-600">Operations Director, Abu Dhabi Manufacturing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">
+                        "The NetSuite customization for our hospitality business exceeded expectations. Real-time analytics have been a game-changer for decision-making."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            RH
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Rashid Hassan</h4>
+                            <p class="text-sm text-gray-600">CEO, Emirates Hospitality Group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-4 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">Frequently Asked Questions</h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Common questions about our ERP services and solutions
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-gray-50 rounded-lg overflow-hidden">
+                    <button onclick="toggleAccordion(0)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-100 transition">
+                        <span class="font-semibold text-gray-800">What ERP platforms do you specialize in?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="icon-0"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-0" id="content-0">
+                        <p class="text-gray-600 pb-6">
+                            We specialize in Oracle ERP Cloud, Oracle NetSuite, PeopleSoft, SAP Business One, and Odoo. Our certified experts have extensive experience implementing and customizing these platforms for businesses across UAE and the GCC region.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg overflow-hidden">
+                    <button onclick="toggleAccordion(1)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-100 transition">
+                        <span class="font-semibold text-gray-800">How long does a typical ERP implementation take?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="icon-1"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-0" id="content-1">
+                        <p class="text-gray-600 pb-6">
+                            Implementation timelines vary based on business size, complexity, and customization requirements. Typically, small to mid-sized implementations take 3-6 months, while larger enterprise deployments may take 9-18 months. We follow agile methodologies to ensure faster time-to-value.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg overflow-hidden">
+                    <button onclick="toggleAccordion(2)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-100 transition">
+                        <span class="font-semibold text-gray-800">Are your solutions VAT-compliant for UAE businesses?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="icon-2"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-0" id="content-2">
+                        <p class="text-gray-600 pb-6">
+                            Yes, absolutely. All our ERP implementations are fully VAT-compliant and aligned with UAE FTA regulations. We ensure automated VAT return generation, multi-tax support, and compliance reporting as standard features in all our solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg overflow-hidden">
+                    <button onclick="toggleAccordion(3)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-100 transition">
+                        <span class="font-semibold text-gray-800">Do you provide post-implementation support?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="icon-3"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-0" id="content-3">
+                        <p class="text-gray-600 pb-6">
+                            Yes, we offer comprehensive 24/7 post-implementation support including system monitoring, optimization, troubleshooting, and ongoing training. Our support packages are flexible and can be customized based on your specific needs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg overflow-hidden">
+                    <button onclick="toggleAccordion(4)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-100 transition">
+                        <span class="font-semibold text-gray-800">Can you migrate our data from legacy systems?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="icon-4"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-0" id="content-4">
+                        <p class="text-gray-600 pb-6">
+                            Yes, we have extensive experience in legacy system migration. We use proven methodologies to ensure 100% data integrity, zero data loss, and minimal business disruption during the migration process. Our team handles data cleansing, transformation, and validation as part of the migration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg overflow-hidden">
+                    <button onclick="toggleAccordion(5)" class="w-full text-left p-6 flex justify-between items-center hover:bg-gray-100 transition">
+                        <span class="font-semibold text-gray-800">What is the ROI of implementing an ERP system?</span>
+                        <i class="fas fa-chevron-down transition-transform" id="icon-5"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-0" id="content-5">
+                        <p class="text-gray-600 pb-6">
+                            Our clients typically see ROI within 12-24 months through reduced operational costs, improved efficiency, better inventory management, and enhanced decision-making capabilities. We conduct a detailed cost-benefit analysis during our initial assessment to project ROI specific to your business.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-gradient-to-br from-gray-50 to-purple-50">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text section-title">Get In Touch</h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Ready to transform your business with ERP? Contact us for a free consultation
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name *</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" placeholder="Your name">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" placeholder="your@email.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" placeholder="+971 XX XXX XXXX">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Service Interest</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition">
+                                <option>Select a service</option>
+                                <option>ERP Strategy &amp; Advisory</option>
+                                <option>ERP Implementation</option>
+                                <option>Integration &amp; Modernization</option>
+                                <option>Cloud ERP Services</option>
+                                <option>Analytics &amp; BI</option>
+                                <option>Support &amp; Training</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Message *</label>
+                            <textarea required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-xl p-8 mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Office Address</h4>
+                                    <p class="text-gray-600">Dubai, United Arab Emirates</p>
+                                    <p class="text-gray-600">Abu Dhabi, United Arab Emirates</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Email</h4>
+                                    <p class="text-gray-600">info@apperceptionllc.com</p>
+                                    <p class="text-gray-600">sales@apperceptionllc.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Phone</h4>
+                                    <p class="text-gray-600">+971 XX XXX XXXX</p>
+                                    <p class="text-gray-600">Available 24/7</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="gradient-bg text-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Business Hours</h4>
+                                    <p class="text-gray-600">Sunday - Thursday: 9:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Friday - Saturday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Box -->
+                    <div class="gradient-bg rounded-xl shadow-xl p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-4">Get Free ERP Assessment</h3>
+                        <p class="mb-6">
+                            Schedule a free consultation with our ERP experts to assess your current systems and identify optimization opportunities.
+                        </p>
+                        <button onclick="scrollToContact()" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition w-full">
+                            Book Consultation <i class="fas fa-calendar-alt ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/94e08966-2230-4e98-a695-6db8faa4a362" alt="Apperception LLC" class="h-10 mb-4 brightness-0 invert">
+                    <p class="text-gray-400 text-sm mb-4">
+                        Leading ERP consulting firm specializing in Oracle, NetSuite, SAP, and Odoo implementations across UAE and beyond.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#services" class="hover:text-primary transition">ERP Strategy &amp; Advisory</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">ERP Implementation</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Integration &amp; Modernization</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Cloud ERP Services</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Analytics &amp; BI</a></li>
+                        <li><a href="#services" class="hover:text-primary transition">Support &amp; Training</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">ERP Platforms</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#platforms" class="hover:text-primary transition">Oracle ERP Cloud</a></li>
+                        <li><a href="#platforms" class="hover:text-primary transition">Oracle NetSuite</a></li>
+                        <li><a href="#platforms" class="hover:text-primary transition">PeopleSoft</a></li>
+                        <li><a href="#platforms" class="hover:text-primary transition">Odoo</a></li>
+                        <li><a href="#platforms" class="hover:text-primary transition">SAP Business One</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-primary transition">About Us</a></li>
+                        <li><a href="#industries" class="hover:text-primary transition">Industries</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Apperception LLC. All rights reserved. | Designed with excellence for UAE businesses</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Platform Modal -->
+    <div id="platformModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="gradient-bg text-white p-6 flex justify-between items-center">
+                <h3 class="text-2xl font-bold" id="modalTitle">Platform Details</h3>
+                <button onclick="closePlatformModal()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="p-8" id="modalContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Smooth scroll to contact
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(index) {
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Form Submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for contacting us! We will get back to you shortly.');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Platform Modal
+        const platformData = {
+            oracle: {
+                title: 'Oracle ERP Cloud',
+                content: `
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Complete Cloud Business Suite</h4>
+                    <p class="text-gray-600 mb-6">Oracle ERP Cloud is a comprehensive, modern, cloud ERP suite that provides your teams with advanced capabilities such as AI to automate manual processes, analytics to react to market shifts in real time, and automatic updates to stay current and gain a competitive advantage.</p>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Key Features:</h5>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Financial Management & Accounting</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Procurement & Supply Chain Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Project Portfolio Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Risk Management & Compliance</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Enterprise Performance Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>AI-Powered Insights & Analytics</span></li>
+                    </ul>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Best For:</h5>
+                    <p class="text-gray-600 mb-6">Large enterprises and multinational corporations requiring comprehensive financial management, complex supply chains, and global compliance capabilities.</p>
+                    
+                    <button onclick="scrollToContact(); closePlatformModal();" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                        Request Oracle Implementation <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                `
+            },
+            netsuite: {
+                title: 'Oracle NetSuite',
+                content: `
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Unified Business Management Suite</h4>
+                    <p class="text-gray-600 mb-6">NetSuite is the world's leading cloud-based ERP solution, providing a unified platform for managing your entire business including financials, CRM, e-commerce, and inventory management.</p>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Key Features:</h5>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Financial Management & Accounting</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Order & Inventory Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>CRM & Marketing Automation</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>E-commerce Integration</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Business Intelligence & Reporting</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Multi-Currency & Multi-Language Support</span></li>
+                    </ul>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Best For:</h5>
+                    <p class="text-gray-600 mb-6">Growing mid-market companies and e-commerce businesses that need a flexible, scalable solution with strong CRM and order management capabilities.</p>
+                    
+                    <button onclick="scrollToContact(); closePlatformModal();" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                        Request NetSuite Implementation <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                `
+            },
+            peoplesoft: {
+                title: 'PeopleSoft',
+                content: `
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Comprehensive HCM & Financial Solutions</h4>
+                    <p class="text-gray-600 mb-6">PeopleSoft provides comprehensive business process solutions for human capital management (HCM), financial management, and supply chain management, designed for large enterprises with complex requirements.</p>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Key Features:</h5>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Human Capital Management (HCM)</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Payroll & Benefits Administration</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Talent Management & Recruiting</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Financial Management & GL</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Supply Chain Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Campus Solutions (Higher Education)</span></li>
+                    </ul>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Best For:</h5>
+                    <p class="text-gray-600 mb-6">Large enterprises, government organizations, and higher education institutions with complex HR and financial management requirements.</p>
+                    
+                    <button onclick="scrollToContact(); closePlatformModal();" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                        Request PeopleSoft Implementation <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                `
+            },
+            odoo: {
+                title: 'Odoo',
+                content: `
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Open-Source Modular ERP</h4>
+                    <p class="text-gray-600 mb-6">Odoo is a comprehensive suite of open-source business applications including CRM, e-commerce, accounting, inventory, point of sale, and project management. Its modular approach allows you to start with what you need and scale as you grow.</p>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Key Features:</h5>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Modular Application Architecture</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>CRM & Sales Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Accounting & Financial Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Inventory & Warehouse Management</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Manufacturing (MRP)</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>E-commerce & Website Builder</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-primary mr-3 mt-1"></i><span>Highly Customizable Open-Source Platform</span></li>
+                    </ul>
+                    
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Best For:</h5>
+                    <p class="text-gray-600 mb-6">SMEs, startups, and growing businesses that need affordable, flexible, and customizable ERP solutions with the freedom of open-source technology.</p>
+                    
+                    <button onclick="scrollToContact(); closePlatformModal();" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                        Request Odoo Implementation <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                `
+            }
+        };
+
+        function openPlatformModal(platform) {
+            const modal = document.getElementById('platformModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            title.textContent = platformData[platform].title;
+            content.innerHTML = platformData[platform].content;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePlatformModal() {
+            const modal = document.getElementById('platformModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('platformModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePlatformModal();
+            }
+        });
+
+        // Smooth scroll for all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
